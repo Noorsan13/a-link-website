@@ -1,4 +1,4 @@
 node_modules/
+.DS_Store
 formData.json
 submissions.csv
-gi
