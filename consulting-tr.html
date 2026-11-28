@@ -123,7 +123,32 @@
 				<div class="inner">
 					<section>
 						<h2>Talep Gönder</h2>
-						<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf8IepsqdABISP7It_xfNQbdEDEBE0su3vOB4eYJMVPUasBfw/viewform?embedded=true" title="Talep Gönder" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" loading="lazy">Loading…</iframe>
+						<form id="request-form" novalidate>
+							<div class="fields">
+								<div class="field half"><input type="text" name="name" placeholder="Ad Soyad" required maxlength="100" /></div>
+								<div class="field half"><input type="email" name="email" placeholder="E-posta" required maxlength="200" /></div>
+								<div class="field half"><input type="tel" name="phone" placeholder="Telefon (isteğe bağlı)" maxlength="40" /></div>
+								<div class="field half"><input type="text" name="company" placeholder="Şirket (isteğe bağlı)" maxlength="150" /></div>
+								<div class="field">
+									<select name="service" required>
+										<option value="">Hizmet seçin</option>
+										<option value="Translation">Çeviri</option>
+										<option value="Recruitment">İşe Alım</option>
+										<option value="HR Consulting">İK Danışmanlığı</option>
+										<option value="Other">Diğer</option>
+									</select>
+								</div>
+								<div class="field"><textarea name="message" placeholder="Mesaj" required maxlength="3000"></textarea></div>
+								<!-- Honeypot: hidden from people, bots fill it -->
+								<div style="position:absolute;left:-9999px" aria-hidden="true">
+									<input type="text" name="website" tabindex="-1" autocomplete="off" />
+								</div>
+							</div>
+							<ul class="actions">
+								<li><input type="submit" value="Gönder" class="primary" /></li>
+							</ul>
+							<p id="form-status" role="status"></p>
+						</form>
 					</section>
 					<section>
 						<h2>İletişime Geçelim</h2>
@@ -151,6 +176,45 @@
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
+
+		<!-- Request form -->
+		<script>
+			const API_URL = "https://fhge9hr4c6.execute-api.us-east-1.amazonaws.com/requests";
+
+			document.getElementById("request-form").addEventListener("submit", async (e) => {
+				e.preventDefault();
+				const form = e.target;
+				const status = document.getElementById("form-status");
+				const button = form.querySelector('[type="submit"]');
+
+				if (!form.checkValidity()) {
+					status.textContent = "Lütfen zorunlu alanları doldurun.";
+					return;
+				}
+
+				const data = Object.fromEntries(new FormData(form));
+				data.language = document.documentElement.lang || "en";
+				data.page = location.pathname;
+
+				button.disabled = true;
+				status.textContent = "Gönderiliyor...";
+				try {
+					const res = await fetch(API_URL, {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(data)
+					});
+					const body = await res.json().catch(() => ({}));
+					if (!res.ok) throw new Error(body.error || "HTTP " + res.status);
+					form.reset();
+					status.textContent = "Teşekkürler! En kısa sürede size dönüş yapacağız.";
+				} catch (err) {
+					status.textContent = "Bir hata oluştu: " + err.message;
+				} finally {
+					button.disabled = false;
+				}
+			});
+		</script>
 
 	</body>
 
