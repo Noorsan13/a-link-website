@@ -4,14 +4,17 @@
     {
       "Sid": "SaveRequests",
       "Effect": "Allow",
-      "Action": ["dynamodb:PutItem", "dynamodb:UpdateItem"],
-      "Resource": "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/a-link-requests"
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-1:878093321313:table/a-link-requests"
     },
     {
       "Sid": "ReadSalesforceSecrets",
       "Effect": "Allow",
       "Action": "ssm:GetParameter",
-      "Resource": "arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/alink/*"
+      "Resource": "arn:aws:ssm:us-east-1:878093321313:parameter/alink/*"
     }
   ]
 }
