@@ -5,7 +5,7 @@ Flow: Browser form -> API Gateway (HTTP API, POST /requests) -> this Lambda
       -> DynamoDB (every request is saved first)
       -> Salesforce Lead (optional, when SF_ENABLED=true)
 
-Runtime: Python 3.13. Uses only the standard library + boto3 (built into Lambda),
+Runtime: Python 3.15. Uses only the standard library + boto3 (built into Lambda),
 so it can be pasted straight into the Lambda console editor.
 
 Environment variables:
